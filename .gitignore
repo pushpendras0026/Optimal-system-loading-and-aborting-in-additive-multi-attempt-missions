@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Output and logs
+output/
+*.log
+
+# C C++ extensions
+*.so
+
+# Packages
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Project specifics
+.pytest_cache/
+.ai_2/
