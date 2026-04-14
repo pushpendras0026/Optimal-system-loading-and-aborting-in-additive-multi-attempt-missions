@@ -11,7 +11,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import get_config
 from models.outcomes import compute_all_outcomes, s, d, v, f
 
-
 def test_probability_consistency():
     """Test that s + v + f = 1 and d + a = s for various parameters."""
     cfg = get_config()
