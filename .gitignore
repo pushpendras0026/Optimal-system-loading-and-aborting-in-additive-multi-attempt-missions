@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 
 # Output and logs
-output/
+# output/
 *.log
 
 # C C++ extensions
