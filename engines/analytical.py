@@ -3,7 +3,6 @@ Analytical EML evaluation engine — Equations 12–22 and Section 3.4 pseudo-co
 
 This module implements the UGF-based recursive EML computation algorithm.
 The UGF is represented as a dictionary {work_amount: probability}.
-
 Functions
 ---------
 pi_filter(ugf, W)

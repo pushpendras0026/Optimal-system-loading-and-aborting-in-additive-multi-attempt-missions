@@ -12,7 +12,7 @@ P(t, i, rho)
 import math
 from functools import lru_cache
 
-@lru_cache(None)
+@lru_cache(None)                          
 def q(h, Gamma, gamma_):
     """
     Conditional survival probability upon the h-th shock (Eq 3) given prev are survived .

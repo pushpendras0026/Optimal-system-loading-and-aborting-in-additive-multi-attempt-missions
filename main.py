@@ -1,5 +1,5 @@
 """
-Main entry point for the MALP optimization system.
+This is the Main entry point for the MALP optimization system.
 
 Paper: "Optimal System Loading and Aborting in Additive Multi-Attempt Missions"
        by Levitin, Xing, and Dai.

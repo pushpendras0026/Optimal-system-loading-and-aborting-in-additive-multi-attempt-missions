@@ -6,7 +6,7 @@ __pycache__/
 # Output and logs
 # output/
 *.log
-
+QNA_Presentation_Prep.md
 # C C++ extensions
 *.so
 

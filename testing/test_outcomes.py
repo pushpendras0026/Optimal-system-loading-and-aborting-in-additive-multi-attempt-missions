@@ -2,19 +2,15 @@
 Unit tests for single-attempt outcome probabilities (Eqs 7-11).
 Tests s, d, a, v, f for probability consistency and boundary conditions.
 """
-
 import sys
 import os
-
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from config import get_config
 from models.outcomes import compute_all_outcomes, s, d, v, f
 
 def test_probability_consistency():
     """Test that s + v + f = 1 and d + a = s for various parameters."""
     cfg = get_config()
-
     test_cases = [
         (1, 0.1, 1),
         (3, 5.0, 1),
@@ -22,27 +18,22 @@ def test_probability_consistency():
         (10, 15.0, 3),
         (6, 20.0, 4),
     ]
-
     for m, xi, n in test_cases:
         out = compute_all_outcomes(m, xi, n, cfg)
-
         # s + v + f = 1
         total = out['s'] + out['v'] + out['f']
         assert abs(total - 1.0) < 1e-6, \
             f"s+v+f={total} for (m={m}, xi={xi}, n={n})"
-
         # d + a = s
         da = out['d'] + out['a']
         assert abs(da - out['s']) < 1e-6, \
             f"d+a={da} != s={out['s']} for (m={m}, xi={xi}, n={n})"
-
         # All probabilities non-negative
         for key in ['s', 'd', 'a', 'v', 'f']:
             assert out[key] >= -1e-10, \
                 f"{key}={out[key]} < 0 for (m={m}, xi={xi}, n={n})"
 
     print("  [PASS] Probability consistency (s+v+f=1, d+a=s)")
-
 
 def test_boundary_conditions():
     """Test boundary behaviors."""
